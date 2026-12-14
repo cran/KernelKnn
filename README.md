@@ -15,13 +15,13 @@ install.packages("KernelKnn")
 ```
 <br>
 
-and to download the latest version from Github use the *install_github* function of the devtools package,
-<br><br>
+or download the latest version from Github using the *pak* package,
+
+<br>
 
 ```R
 
-devtools::install_github('mlampros/KernelKnn')
-
+pak::pak('mlampros/KernelKnn')
 
 ```
 <br>
@@ -122,8 +122,8 @@ If you use the **KernelKnn** R package in your paper or research please cite [ht
 @Manual{,
   title = {{KernelKnn}: Kernel k Nearest Neighbors},
   author = {Lampros Mouselimis},
-  year = {2025},
-  note = {R package version 1.1.6},
+  year = {2026},
+  note = {R package version 1.1.7},
   url = {https://CRAN.R-project.org/package=KernelKnn},
 }
 ```

@@ -12,7 +12,7 @@
 
 <meta name="author" content="Lampros Mouselimis" />
 
-<meta name="date" content="2025-09-14" />
+<meta name="date" content="2026-12-14" />
 
 <title>Regression using the Housing data</title>
 
@@ -340,7 +340,7 @@ code > span.er { color: #a61717; background-color: #e3d2d2; }
 
 <h1 class="title toc-ignore">Regression using the Housing data</h1>
 <h4 class="author">Lampros Mouselimis</h4>
-<h4 class="date">2025-09-14</h4>
+<h4 class="date">2026-12-14</h4>
 
 
 
@@ -377,9 +377,9 @@ first scale the data,</p>
 <span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a>spl_train <span class="ot">=</span> <span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span><span class="fu">length</span>(y), <span class="fu">round</span>(<span class="fu">length</span>(y) <span class="sc">*</span> <span class="fl">0.75</span>))</span>
 <span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a>spl_test <span class="ot">=</span> <span class="fu">setdiff</span>(<span class="dv">1</span><span class="sc">:</span><span class="fu">length</span>(y), spl_train)</span>
 <span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a><span class="fu">str</span>(spl_train)</span></code></pre></div>
-<pre><code>##  int [1:380] 411 64 274 134 28 380 17 125 247 373 ...</code></pre>
+<pre><code>##  int [1:380] 276 328 109 488 170 10 400 274 160 258 ...</code></pre>
 <div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="fu">str</span>(spl_test)</span></code></pre></div>
-<pre><code>##  int [1:126] 4 12 15 18 20 24 35 37 43 47 ...</code></pre>
+<pre><code>##  int [1:126] 3 9 13 14 16 17 23 28 29 32 ...</code></pre>
 <div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="co"># evaluation metric</span></span>
 <span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a></span>
 <span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a>mse <span class="ot">=</span> <span class="cf">function</span> (y_true, y_pred) {</span>
@@ -401,7 +401,7 @@ console.</p>
 <span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a>                       </span>
 <span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a>                       <span class="at">method =</span> <span class="st">&#39;euclidean&#39;</span>, <span class="at">weights_function =</span> <span class="cn">NULL</span>, <span class="at">regression =</span> T)</span>
 <span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a><span class="fu">str</span>(preds_TEST)</span></code></pre></div>
-<pre><code>##  num [1:126] 30.3 20.8 18 16.3 19 ...</code></pre>
+<pre><code>##  num [1:126] 31.3 19.3 21.6 19.5 19.9 ...</code></pre>
 <p><br> Using transf_categ_cols = TRUE, categorical features can be
 either encoded to dummy or to numeric features depending on the number
 of the unique values (here I convert the ‘chas’ and ‘rad’ features to
@@ -423,7 +423,7 @@ factor to apply the <em>transf_categ_cols</em> parameter)</p>
 <span id="cb12-10"><a href="#cb12-10" tabindex="-1"></a>                       </span>
 <span id="cb12-11"><a href="#cb12-11" tabindex="-1"></a>                       <span class="at">regression =</span> T, <span class="at">transf_categ_cols =</span> T)</span>
 <span id="cb12-12"><a href="#cb12-12" tabindex="-1"></a><span class="fu">str</span>(preds_TEST)</span></code></pre></div>
-<pre><code>##  num [1:126] 23.7 22.3 30.2 22.2 25.4 ...</code></pre>
+<pre><code>##  num [1:126] 22.5 17.8 24.5 22.5 23.2 ...</code></pre>
 <p><br> There are two ways to use a kernel in the KernelKnn function.
 The <strong>first option</strong> is to choose one of the existing
 kernels (<em>uniform</em>, <em>triangular</em>, <em>epanechnikov</em>,
@@ -441,7 +441,7 @@ results (according to my <em>RandomSearchR</em> package),</p>
 <span id="cb14-4"><a href="#cb14-4" tabindex="-1"></a>                           </span>
 <span id="cb14-5"><a href="#cb14-5" tabindex="-1"></a>                           <span class="at">regression =</span> T, <span class="at">transf_categ_cols =</span> F)</span>
 <span id="cb14-6"><a href="#cb14-6" tabindex="-1"></a><span class="fu">str</span>(preds_TEST_biw)</span></code></pre></div>
-<pre><code>##  num [1:126] 33.1 21.9 17 17.5 20.1 ...</code></pre>
+<pre><code>##  num [1:126] 32.5 20.1 21.4 18.7 19.7 ...</code></pre>
 <p><br> The <strong>second option</strong> is to give a self defined
 kernel function. Here, I’ll pick the density function of the normal
 distribution with mean = 0.0 and standard deviation = 1.0 (the data are
@@ -462,7 +462,7 @@ scaled to have mean zero and unit variance),</p>
 <span id="cb16-14"><a href="#cb16-14" tabindex="-1"></a>                            </span>
 <span id="cb16-15"><a href="#cb16-15" tabindex="-1"></a>                            <span class="at">regression =</span> T, <span class="at">transf_categ_cols =</span> F)</span>
 <span id="cb16-16"><a href="#cb16-16" tabindex="-1"></a><span class="fu">str</span>(preds_TEST_norm)</span></code></pre></div>
-<pre><code>##  num [1:126] 30.3 22.3 17 16.3 19.9 ...</code></pre>
+<pre><code>##  num [1:126] 31.6 19.4 21.8 20 20.5 ...</code></pre>
 <p><br></p>
 <p>The computations can be speed up by using the parameter
 <strong>threads</strong> (multiple cores can be run in parallel). There
@@ -549,9 +549,9 @@ the indices of the folds)</p>
 <span id="cb27-4"><a href="#cb27-4" tabindex="-1"></a>                                          </span>
 <span id="cb27-5"><a href="#cb27-5" tabindex="-1"></a>                                          fit_cv_pair2<span class="sc">$</span>preds[[x]])))</span>
 <span id="cb27-6"><a href="#cb27-6" tabindex="-1"></a>mse_pair2</span></code></pre></div>
-<pre><code>## [1] 17.83355 29.86579 28.65615</code></pre>
+<pre><code>## [1] 21.02682 41.41658 28.59139</code></pre>
 <div class="sourceCode" id="cb29"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&#39;mse for params_pair2 is :&#39;</span>, <span class="fu">mean</span>(mse_pair2), <span class="st">&#39;</span><span class="sc">\n</span><span class="st">&#39;</span>)</span></code></pre></div>
-<pre><code>## mse for params_pair2 is : 25.45183</code></pre>
+<pre><code>## mse for params_pair2 is : 30.34493</code></pre>
 <p><br></p>
 </div>
 <div id="adding-or-multiplying-kernels" class="section level2">

@@ -12,7 +12,7 @@
 
 <meta name="author" content="Lampros Mouselimis" />
 
-<meta name="date" content="2025-09-14" />
+<meta name="date" content="2026-12-14" />
 
 <title>binary classification using the ionosphere data</title>
 
@@ -341,7 +341,7 @@ code > span.er { color: #a61717; background-color: #e3d2d2; }
 <h1 class="title toc-ignore">binary classification using the ionosphere
 data</h1>
 <h4 class="author">Lampros Mouselimis</h4>
-<h4 class="date">2025-09-14</h4>
+<h4 class="date">2026-12-14</h4>
 
 
 
@@ -386,9 +386,9 @@ column (if multiclass classification).</p>
 <span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a>spl_train <span class="ot">=</span> <span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span><span class="fu">length</span>(y), <span class="fu">round</span>(<span class="fu">length</span>(y) <span class="sc">*</span> <span class="fl">0.75</span>))</span>
 <span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a>spl_test <span class="ot">=</span> <span class="fu">setdiff</span>(<span class="dv">1</span><span class="sc">:</span><span class="fu">length</span>(y), spl_train)</span>
 <span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a><span class="fu">str</span>(spl_train)</span></code></pre></div>
-<pre><code>##  int [1:263] 333 186 281 16 155 335 224 9 337 197 ...</code></pre>
+<pre><code>##  int [1:263] 279 59 39 61 277 146 87 321 223 62 ...</code></pre>
 <div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="fu">str</span>(spl_test)</span></code></pre></div>
-<pre><code>##  int [1:88] 1 2 3 8 12 14 15 22 23 25 ...</code></pre>
+<pre><code>##  int [1:88] 5 10 13 15 22 23 24 35 36 42 ...</code></pre>
 <div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="co"># evaluation metric</span></span>
 <span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a></span>
 <span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a>acc <span class="ot">=</span> <span class="cf">function</span> (y_true, preds) {</span>
@@ -417,11 +417,11 @@ variable,</p>
 <span id="cb10-7"><a href="#cb10-7" tabindex="-1"></a>                       <span class="at">Levels =</span> <span class="fu">unique</span>(y))</span>
 <span id="cb10-8"><a href="#cb10-8" tabindex="-1"></a><span class="fu">head</span>(preds_TEST)</span></code></pre></div>
 <pre><code>##      class_1 class_2
-## [1,]     0.2     0.8
-## [2,]     0.2     0.8
-## [3,]     0.2     0.8
-## [4,]     0.8     0.2
-## [5,]     0.2     0.8
+## [1,]     0.0     1.0
+## [2,]     1.0     0.0
+## [3,]     0.0     1.0
+## [4,]     0.0     1.0
+## [5,]     0.8     0.2
 ## [6,]     0.0     1.0</code></pre>
 <p><br> There are two ways to use a kernel in the KernelKnn function.
 The <strong>first option</strong> is to choose one of the existing
@@ -438,13 +438,13 @@ my RandomSearchR package),</p>
 <span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a>                            </span>
 <span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a>                            <span class="at">Levels =</span> <span class="fu">unique</span>(y))</span>
 <span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a><span class="fu">head</span>(preds_TEST_tric)</span></code></pre></div>
-<pre><code>##         class_1   class_2
-## [1,] 0.00000000 1.0000000
-## [2,] 0.09775949 0.9022405
-## [3,] 0.00000000 1.0000000
-## [4,] 1.00000000 0.0000000
-## [5,] 0.60297564 0.3970244
-## [6,] 0.57052216 0.4294778</code></pre>
+<pre><code>##           class_1 class_2
+## [1,] 0.000000e+00       1
+## [2,] 1.000000e+00       0
+## [3,] 0.000000e+00       1
+## [4,] 7.167863e-18       1
+## [5,] 1.000000e+00       0
+## [6,] 0.000000e+00       1</code></pre>
 <p><br> The <strong>second option</strong> is to give a self defined
 kernel function. Here, I’ll pick the density function of the normal
 distribution with mean = 0.0 and standard deviation = 1.0 (the data are
@@ -465,13 +465,13 @@ scaled to have mean zero and unit variance),</p>
 <span id="cb14-14"><a href="#cb14-14" tabindex="-1"></a>                            </span>
 <span id="cb14-15"><a href="#cb14-15" tabindex="-1"></a>                            <span class="at">Levels =</span> <span class="fu">unique</span>(y))</span>
 <span id="cb14-16"><a href="#cb14-16" tabindex="-1"></a><span class="fu">head</span>(preds_TEST_norm)</span></code></pre></div>
-<pre><code>##        class_1   class_2
-## [1,] 0.0000000 1.0000000
-## [2,] 0.3451362 0.6548638
-## [3,] 0.0000000 1.0000000
-## [4,] 1.0000000 0.0000000
-## [5,] 0.4381119 0.5618881
-## [6,] 0.4298914 0.5701086</code></pre>
+<pre><code>##         class_1   class_2
+## [1,] 0.00000000 1.0000000
+## [2,] 1.00000000 0.0000000
+## [3,] 0.00000000 1.0000000
+## [4,] 0.07742074 0.9225793
+## [5,] 1.00000000 0.0000000
+## [6,] 0.00000000 1.0000000</code></pre>
 <p><br></p>
 <p>The computations can be speed up by using the parameter
 <strong>threads</strong> (multiple cores can be run in parallel). There
@@ -526,32 +526,32 @@ pairs,</p>
 <div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" tabindex="-1"></a><span class="fu">str</span>(fit_cv_pair1)</span></code></pre></div>
 <pre><code>## List of 2
 ##  $ preds:List of 5
-##   ..$ : num [1:71, 1:2] 0.00 5.02e-01 5.90e-18 9.16e-01 0.00 ...
+##   ..$ : num [1:71, 1:2] 0.00 9.22e-01 0.00 0.00 4.80e-18 ...
 ##   .. ..- attr(*, &quot;dimnames&quot;)=List of 2
 ##   .. .. ..$ : NULL
 ##   .. .. ..$ : chr [1:2] &quot;class_1&quot; &quot;class_2&quot;
-##   ..$ : num [1:70, 1:2] 0 0.0846 0.2507 0.0112 1 ...
+##   ..$ : num [1:70, 1:2] 0 1 1 0 1 ...
 ##   .. ..- attr(*, &quot;dimnames&quot;)=List of 2
 ##   .. .. ..$ : NULL
 ##   .. .. ..$ : chr [1:2] &quot;class_1&quot; &quot;class_2&quot;
-##   ..$ : num [1:70, 1:2] 0 0 0 0.056 0 ...
+##   ..$ : num [1:70, 1:2] 1 0 0.81209 0 0.00154 ...
 ##   .. ..- attr(*, &quot;dimnames&quot;)=List of 2
 ##   .. .. ..$ : NULL
 ##   .. .. ..$ : chr [1:2] &quot;class_1&quot; &quot;class_2&quot;
-##   ..$ : num [1:70, 1:2] 0 0 0 0 0 0 0 0 0 0 ...
+##   ..$ : num [1:70, 1:2] 0 1 1 0 0 ...
 ##   .. ..- attr(*, &quot;dimnames&quot;)=List of 2
 ##   .. .. ..$ : NULL
 ##   .. .. ..$ : chr [1:2] &quot;class_1&quot; &quot;class_2&quot;
-##   ..$ : num [1:70, 1:2] 0 0.986 1 1 0 ...
+##   ..$ : num [1:70, 1:2] 0.961 0.291 0 0 0 ...
 ##   .. ..- attr(*, &quot;dimnames&quot;)=List of 2
 ##   .. .. ..$ : NULL
 ##   .. .. ..$ : chr [1:2] &quot;class_1&quot; &quot;class_2&quot;
 ##  $ folds:List of 5
-##   ..$ fold_1: int [1:71] 242 237 7 20 25 24 232 31 44 42 ...
-##   ..$ fold_2: int [1:70] 267 59 84 75 253 269 270 50 73 257 ...
-##   ..$ fold_3: int [1:70] 102 293 114 124 120 279 113 288 281 132 ...
-##   ..$ fold_4: int [1:70] 142 302 160 304 321 305 172 138 325 319 ...
-##   ..$ fold_5: int [1:70] 204 217 219 211 194 190 183 343 225 196 ...</code></pre>
+##   ..$ fold_1: int [1:71] 314 20 97 49 262 264 295 164 119 85 ...
+##   ..$ fold_2: int [1:70] 260 133 135 45 177 293 68 73 285 351 ...
+##   ..$ fold_3: int [1:70] 113 304 239 329 27 325 315 306 330 61 ...
+##   ..$ fold_4: int [1:70] 286 253 185 238 336 67 254 92 19 350 ...
+##   ..$ fold_5: int [1:70] 217 176 118 7 344 100 137 82 172 171 ...</code></pre>
 <div class="sourceCode" id="cb19"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" tabindex="-1"></a>fit_cv_pair2 <span class="ot">=</span> <span class="fu">KernelKnnCV</span>(X, y, <span class="at">k =</span> <span class="dv">9</span> , <span class="at">folds =</span> <span class="dv">5</span>,<span class="at">method =</span> <span class="st">&#39;canberra&#39;</span>,</span>
 <span id="cb19-2"><a href="#cb19-2" tabindex="-1"></a>                           </span>
 <span id="cb19-3"><a href="#cb19-3" tabindex="-1"></a>                           <span class="at">weights_function =</span> <span class="st">&#39;epanechnikov&#39;</span>, <span class="at">regression =</span> F,</span>
@@ -560,32 +560,32 @@ pairs,</p>
 <div class="sourceCode" id="cb20"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" tabindex="-1"></a><span class="fu">str</span>(fit_cv_pair2)</span></code></pre></div>
 <pre><code>## List of 2
 ##  $ preds:List of 5
-##   ..$ : num [1:71, 1:2] 0 0.459 0 0.913 0 ...
+##   ..$ : num [1:71, 1:2] 0 0.84 0 0 0 ...
 ##   .. ..- attr(*, &quot;dimnames&quot;)=List of 2
 ##   .. .. ..$ : NULL
 ##   .. .. ..$ : chr [1:2] &quot;class_1&quot; &quot;class_2&quot;
-##   ..$ : num [1:70, 1:2] 0.00 1.18e-01 2.01e-01 3.42e-07 1.00 ...
+##   ..$ : num [1:70, 1:2] 0 1 1 0 1 ...
 ##   .. ..- attr(*, &quot;dimnames&quot;)=List of 2
 ##   .. .. ..$ : NULL
 ##   .. .. ..$ : chr [1:2] &quot;class_1&quot; &quot;class_2&quot;
-##   ..$ : num [1:70, 1:2] 0 0 0 0.0825 0 ...
+##   ..$ : num [1:70, 1:2] 1.00 0.00 8.20e-01 0.00 3.97e-07 ...
 ##   .. ..- attr(*, &quot;dimnames&quot;)=List of 2
 ##   .. .. ..$ : NULL
 ##   .. .. ..$ : chr [1:2] &quot;class_1&quot; &quot;class_2&quot;
-##   ..$ : num [1:70, 1:2] 0 0 0 0 0 0 0 0 0 0 ...
+##   ..$ : num [1:70, 1:2] 0 1 1 0 0 ...
 ##   .. ..- attr(*, &quot;dimnames&quot;)=List of 2
 ##   .. .. ..$ : NULL
 ##   .. .. ..$ : chr [1:2] &quot;class_1&quot; &quot;class_2&quot;
-##   ..$ : num [1:70, 1:2] 0 0.957 1 1 0 ...
+##   ..$ : num [1:70, 1:2] 0.943 0.279 0 0 0 ...
 ##   .. ..- attr(*, &quot;dimnames&quot;)=List of 2
 ##   .. .. ..$ : NULL
 ##   .. .. ..$ : chr [1:2] &quot;class_1&quot; &quot;class_2&quot;
 ##  $ folds:List of 5
-##   ..$ fold_1: int [1:71] 242 237 7 20 25 24 232 31 44 42 ...
-##   ..$ fold_2: int [1:70] 267 59 84 75 253 269 270 50 73 257 ...
-##   ..$ fold_3: int [1:70] 102 293 114 124 120 279 113 288 281 132 ...
-##   ..$ fold_4: int [1:70] 142 302 160 304 321 305 172 138 325 319 ...
-##   ..$ fold_5: int [1:70] 204 217 219 211 194 190 183 343 225 196 ...</code></pre>
+##   ..$ fold_1: int [1:71] 314 20 97 49 262 264 295 164 119 85 ...
+##   ..$ fold_2: int [1:70] 260 133 135 45 177 293 68 73 285 351 ...
+##   ..$ fold_3: int [1:70] 113 304 239 329 27 325 315 306 330 61 ...
+##   ..$ fold_4: int [1:70] 286 253 185 238 336 67 254 92 19 350 ...
+##   ..$ fold_5: int [1:70] 217 176 118 7 344 100 137 82 172 171 ...</code></pre>
 <p><br></p>
 <p>Each cross-validated object returns a list of length 2 ( the first
 sublist includes the predictions for each fold whereas the second gives
@@ -596,18 +596,18 @@ the indices of the folds)</p>
 <span id="cb22-4"><a href="#cb22-4" tabindex="-1"></a>                                          </span>
 <span id="cb22-5"><a href="#cb22-5" tabindex="-1"></a>                                          fit_cv_pair1<span class="sc">$</span>preds[[x]])))</span>
 <span id="cb22-6"><a href="#cb22-6" tabindex="-1"></a>acc_pair1</span></code></pre></div>
-<pre><code>## [1] 0.9154930 0.9142857 0.9142857 0.9285714 0.9571429</code></pre>
+<pre><code>## [1] 0.9577465 0.8714286 0.8857143 0.9000000 0.9571429</code></pre>
 <div class="sourceCode" id="cb24"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&#39;accurcay for params_pair1 is :&#39;</span>, <span class="fu">mean</span>(acc_pair1), <span class="st">&#39;</span><span class="sc">\n</span><span class="st">&#39;</span>)</span></code></pre></div>
-<pre><code>## accurcay for params_pair1 is : 0.9259557</code></pre>
+<pre><code>## accurcay for params_pair1 is : 0.9144064</code></pre>
 <div class="sourceCode" id="cb26"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" tabindex="-1"></a>acc_pair2 <span class="ot">=</span> <span class="fu">unlist</span>(<span class="fu">lapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="fu">length</span>(fit_cv_pair2<span class="sc">$</span>preds), </span>
 <span id="cb26-2"><a href="#cb26-2" tabindex="-1"></a>                          </span>
 <span id="cb26-3"><a href="#cb26-3" tabindex="-1"></a>                          <span class="cf">function</span>(x) <span class="fu">acc</span>(y[fit_cv_pair2<span class="sc">$</span>folds[[x]]], </span>
 <span id="cb26-4"><a href="#cb26-4" tabindex="-1"></a>                                          </span>
 <span id="cb26-5"><a href="#cb26-5" tabindex="-1"></a>                                          fit_cv_pair2<span class="sc">$</span>preds[[x]])))</span>
 <span id="cb26-6"><a href="#cb26-6" tabindex="-1"></a>acc_pair2</span></code></pre></div>
-<pre><code>## [1] 0.9014085 0.9142857 0.9000000 0.9142857 0.9571429</code></pre>
+<pre><code>## [1] 0.9436620 0.8714286 0.9000000 0.9000000 0.9571429</code></pre>
 <div class="sourceCode" id="cb28"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&#39;accuracy for params_pair2 is :&#39;</span>, <span class="fu">mean</span>(acc_pair2), <span class="st">&#39;</span><span class="sc">\n</span><span class="st">&#39;</span>)</span></code></pre></div>
-<pre><code>## accuracy for params_pair2 is : 0.9174245</code></pre>
+<pre><code>## accuracy for params_pair2 is : 0.9144467</code></pre>
 <p><br></p>
 </div>
 <div id="adding-or-multiplying-kernels" class="section level2">
@@ -654,32 +654,32 @@ settings gave optimal results,</p>
 <div class="sourceCode" id="cb31"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" tabindex="-1"></a><span class="fu">str</span>(fit_cv_pair1)</span></code></pre></div>
 <pre><code>## List of 2
 ##  $ preds:List of 5
-##   ..$ : num [1:71, 1:2] 0.00 4.70e-01 5.79e-05 9.26e-01 4.85e-06 ...
+##   ..$ : num [1:71, 1:2] 0 0.884415 0.001239 0 0.000241 ...
 ##   .. ..- attr(*, &quot;dimnames&quot;)=List of 2
 ##   .. .. ..$ : NULL
 ##   .. .. ..$ : chr [1:2] &quot;class_1&quot; &quot;class_2&quot;
-##   ..$ : num [1:70, 1:2] 0 0.0476 0.2602 0.0132 0.9991 ...
+##   ..$ : num [1:70, 1:2] 0 0.99995 1 0.00218 1 ...
 ##   .. ..- attr(*, &quot;dimnames&quot;)=List of 2
 ##   .. .. ..$ : NULL
 ##   .. .. ..$ : chr [1:2] &quot;class_1&quot; &quot;class_2&quot;
-##   ..$ : num [1:70, 1:2] 0.00 7.39e-08 0.00 1.78e-02 0.00 ...
+##   ..$ : num [1:70, 1:2] 0.99426 0 0.83238 0.00175 0.00194 ...
 ##   .. ..- attr(*, &quot;dimnames&quot;)=List of 2
 ##   .. .. ..$ : NULL
 ##   .. .. ..$ : chr [1:2] &quot;class_1&quot; &quot;class_2&quot;
-##   ..$ : num [1:70, 1:2] 0 0 0 0 0 ...
+##   ..$ : num [1:70, 1:2] 0 0.998 0.979 0 0 ...
 ##   .. ..- attr(*, &quot;dimnames&quot;)=List of 2
 ##   .. .. ..$ : NULL
 ##   .. .. ..$ : chr [1:2] &quot;class_1&quot; &quot;class_2&quot;
-##   ..$ : num [1:70, 1:2] 0 0.99181 1 1 0.00127 ...
+##   ..$ : num [1:70, 1:2] 9.77e-01 3.04e-01 0.00 8.05e-04 8.16e-10 ...
 ##   .. ..- attr(*, &quot;dimnames&quot;)=List of 2
 ##   .. .. ..$ : NULL
 ##   .. .. ..$ : chr [1:2] &quot;class_1&quot; &quot;class_2&quot;
 ##  $ folds:List of 5
-##   ..$ fold_1: int [1:71] 242 237 7 20 25 24 232 31 44 42 ...
-##   ..$ fold_2: int [1:70] 267 59 84 75 253 269 270 50 73 257 ...
-##   ..$ fold_3: int [1:70] 102 293 114 124 120 279 113 288 281 132 ...
-##   ..$ fold_4: int [1:70] 142 302 160 304 321 305 172 138 325 319 ...
-##   ..$ fold_5: int [1:70] 204 217 219 211 194 190 183 343 225 196 ...</code></pre>
+##   ..$ fold_1: int [1:71] 314 20 97 49 262 264 295 164 119 85 ...
+##   ..$ fold_2: int [1:70] 260 133 135 45 177 293 68 73 285 351 ...
+##   ..$ fold_3: int [1:70] 113 304 239 329 27 325 315 306 330 61 ...
+##   ..$ fold_4: int [1:70] 286 253 185 238 336 67 254 92 19 350 ...
+##   ..$ fold_5: int [1:70] 217 176 118 7 344 100 137 82 172 171 ...</code></pre>
 <div class="sourceCode" id="cb33"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" tabindex="-1"></a>fit_cv_pair2 <span class="ot">=</span> <span class="fu">KernelKnnCV</span>(X, y, <span class="at">k =</span> <span class="dv">5</span>, <span class="at">folds =</span> <span class="dv">5</span>, <span class="at">method =</span> <span class="st">&#39;canberra&#39;</span>, </span>
 <span id="cb33-2"><a href="#cb33-2" tabindex="-1"></a>                           </span>
 <span id="cb33-3"><a href="#cb33-3" tabindex="-1"></a>                           <span class="at">weights_function =</span> <span class="st">&#39;triangular_triweight_MULT&#39;</span>, </span>
@@ -690,32 +690,32 @@ settings gave optimal results,</p>
 <div class="sourceCode" id="cb34"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" tabindex="-1"></a><span class="fu">str</span>(fit_cv_pair2)</span></code></pre></div>
 <pre><code>## List of 2
 ##  $ preds:List of 5
-##   ..$ : num [1:71, 1:2] 0 0.363 0 1 0 ...
+##   ..$ : num [1:71, 1:2] 0 1 0 0 0 ...
 ##   .. ..- attr(*, &quot;dimnames&quot;)=List of 2
 ##   .. .. ..$ : NULL
 ##   .. .. ..$ : chr [1:2] &quot;class_1&quot; &quot;class_2&quot;
-##   ..$ : num [1:70, 1:2] 0 0.00076 0.18937 0 1 ...
+##   ..$ : num [1:70, 1:2] 0 1 1 0 1 ...
 ##   .. ..- attr(*, &quot;dimnames&quot;)=List of 2
 ##   .. .. ..$ : NULL
 ##   .. .. ..$ : chr [1:2] &quot;class_1&quot; &quot;class_2&quot;
-##   ..$ : num [1:70, 1:2] 0.00 0.00 0.00 3.44e-24 0.00 ...
+##   ..$ : num [1:70, 1:2] 1 0 0.864 0 0 ...
 ##   .. ..- attr(*, &quot;dimnames&quot;)=List of 2
 ##   .. .. ..$ : NULL
 ##   .. .. ..$ : chr [1:2] &quot;class_1&quot; &quot;class_2&quot;
-##   ..$ : num [1:70, 1:2] 0 0 0 0 0 0 0 0 0 0 ...
+##   ..$ : num [1:70, 1:2] 0 1 1 0 0 ...
 ##   .. ..- attr(*, &quot;dimnames&quot;)=List of 2
 ##   .. .. ..$ : NULL
 ##   .. .. ..$ : chr [1:2] &quot;class_1&quot; &quot;class_2&quot;
-##   ..$ : num [1:70, 1:2] 0 1 1 1 0 ...
+##   ..$ : num [1:70, 1:2] 1 0.273 0 0 0 ...
 ##   .. ..- attr(*, &quot;dimnames&quot;)=List of 2
 ##   .. .. ..$ : NULL
 ##   .. .. ..$ : chr [1:2] &quot;class_1&quot; &quot;class_2&quot;
 ##  $ folds:List of 5
-##   ..$ fold_1: int [1:71] 242 237 7 20 25 24 232 31 44 42 ...
-##   ..$ fold_2: int [1:70] 267 59 84 75 253 269 270 50 73 257 ...
-##   ..$ fold_3: int [1:70] 102 293 114 124 120 279 113 288 281 132 ...
-##   ..$ fold_4: int [1:70] 142 302 160 304 321 305 172 138 325 319 ...
-##   ..$ fold_5: int [1:70] 204 217 219 211 194 190 183 343 225 196 ...</code></pre>
+##   ..$ fold_1: int [1:71] 314 20 97 49 262 264 295 164 119 85 ...
+##   ..$ fold_2: int [1:70] 260 133 135 45 177 293 68 73 285 351 ...
+##   ..$ fold_3: int [1:70] 113 304 239 329 27 325 315 306 330 61 ...
+##   ..$ fold_4: int [1:70] 286 253 185 238 336 67 254 92 19 350 ...
+##   ..$ fold_5: int [1:70] 217 176 118 7 344 100 137 82 172 171 ...</code></pre>
 <p><br></p>
 <div class="sourceCode" id="cb36"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" tabindex="-1"></a>acc_pair1 <span class="ot">=</span> <span class="fu">unlist</span>(<span class="fu">lapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="fu">length</span>(fit_cv_pair1<span class="sc">$</span>preds), </span>
 <span id="cb36-2"><a href="#cb36-2" tabindex="-1"></a>                          </span>
@@ -723,18 +723,18 @@ settings gave optimal results,</p>
 <span id="cb36-4"><a href="#cb36-4" tabindex="-1"></a>                                          </span>
 <span id="cb36-5"><a href="#cb36-5" tabindex="-1"></a>                                          fit_cv_pair1<span class="sc">$</span>preds[[x]])))</span>
 <span id="cb36-6"><a href="#cb36-6" tabindex="-1"></a>acc_pair1</span></code></pre></div>
-<pre><code>## [1] 0.9014085 0.9142857 0.9285714 0.9285714 0.9571429</code></pre>
+<pre><code>## [1] 0.9577465 0.8571429 0.9000000 0.8857143 0.9428571</code></pre>
 <div class="sourceCode" id="cb38"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&#39;accuracy for params_pair1 is :&#39;</span>, <span class="fu">mean</span>(acc_pair1), <span class="st">&#39;</span><span class="sc">\n</span><span class="st">&#39;</span>)</span></code></pre></div>
-<pre><code>## accuracy for params_pair1 is : 0.925996</code></pre>
+<pre><code>## accuracy for params_pair1 is : 0.9086922</code></pre>
 <div class="sourceCode" id="cb40"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" tabindex="-1"></a>acc_pair2 <span class="ot">=</span> <span class="fu">unlist</span>(<span class="fu">lapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="fu">length</span>(fit_cv_pair2<span class="sc">$</span>preds), </span>
 <span id="cb40-2"><a href="#cb40-2" tabindex="-1"></a>                          </span>
 <span id="cb40-3"><a href="#cb40-3" tabindex="-1"></a>                          <span class="cf">function</span>(x) <span class="fu">acc</span>(y[fit_cv_pair2<span class="sc">$</span>folds[[x]]],</span>
 <span id="cb40-4"><a href="#cb40-4" tabindex="-1"></a>                                          </span>
 <span id="cb40-5"><a href="#cb40-5" tabindex="-1"></a>                                          fit_cv_pair2<span class="sc">$</span>preds[[x]])))</span>
 <span id="cb40-6"><a href="#cb40-6" tabindex="-1"></a>acc_pair2</span></code></pre></div>
-<pre><code>## [1] 0.9014085 0.9285714 0.9285714 0.9142857 0.9714286</code></pre>
+<pre><code>## [1] 0.9577465 0.8714286 0.9000000 0.8857143 0.9428571</code></pre>
 <div class="sourceCode" id="cb42"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&#39;accuracy for params_pair2 is :&#39;</span>, <span class="fu">mean</span>(acc_pair2), <span class="st">&#39;</span><span class="sc">\n</span><span class="st">&#39;</span>)</span></code></pre></div>
-<pre><code>## accuracy for params_pair2 is : 0.9288531</code></pre>
+<pre><code>## accuracy for params_pair2 is : 0.9115493</code></pre>
 <p><br></p>
 </div>
 
